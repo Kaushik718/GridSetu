@@ -1,0 +1,46 @@
+# ---- NEVER commit challenge data or anything made from it (T&C 8.5, NDA clause 3) ----
+data/
+datasets/
+*.parquet
+*.csv
+*.feather
+*.arrow
+*.xlsx
+*.duckdb
+*.db
+
+# models trained on the data are also data-derived (T&C 8.9: delete by 31 Jan 2027)
+models/
+*.pkl
+*.joblib
+*.txt.model
+*.lgb
+*.cbm
+
+# secrets: manifest links are keys to the data
+.env
+*.env
+manifest*.json
+
+# local config and outputs (reports hold aggregates, but keep them out of the repo)
+config.yaml
+reports/
+reports_*/
+# P6 rule map: holds rule text and label names from the dataset (no inline comments in .gitignore: they break the pattern)
+local/
+# app: aggregates of the real outputs, and the synthetic demo world
+app_data/
+demo/
+predictions/
+synthetic_data/
+outputs/
+
+# python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+*.zip

@@ -1,0 +1,53 @@
+# Copy to config.yaml (git-ignored) and point the paths at your local "Download all" folders.
+# Never commit data or config.yaml. Paths are on your own machine only.
+
+team_id: TEAMXX            # your team ID, used in prediction file names (e.g. TEAMXX_S1_predictions.parquet)
+
+datasets:
+  S1: data/S1              # Problem 1. The portal adds a statement_1/ folder inside; found automatically
+  S3: data/S3              # Problem 3: enforcement_inspections, feeder_energy_monthly
+  S6: data/S6              # Problem 6: complaints, response_time_rules
+
+reports_dir: reports       # aggregate-only outputs (git-ignored)
+
+# Minimum group size before a number is reported (small groups are suppressed).
+min_cell: 10
+
+# Column names. Leave as null to auto-detect from the candidates in src/gridsetu/data.py.
+# If auto-detection fails, the error lists the real column names: copy the right one here.
+columns:
+  S1.load.meter: null       # e.g. METER_CODE
+  S1.load.time: null        # e.g. INTERVAL_END_TIME
+  S1.load.kwh: null         # e.g. Int-kWh-I
+  S1.master.feeder: null
+  S1.master.circle: null
+  S1.master.division: null
+  S1.master.mf: null
+  S3.feeder.feeder: null    # e.g. feeder_mask_id
+  S3.feeder.month: null
+  S3.feeder.input_kwh: null
+  S3.feeder.billed_kwh: null
+  S3.feeder.billed_amt: null
+  S3.feeder.collected_amt: null
+  S3.insp.consumer: null    # e.g. consumer_id
+  S3.insp.date: null        # e.g. inspection_date
+  S3.insp.type: null        # irregularity type (DT, DAE, UUE, FSMTR, NOIRR)
+  S3.insp.amount: null      # assessment / final bill amount (INR)
+  S3.insp.section: null
+  S6.c.id: null             # e.g. complaint_id
+  S6.c.created: null        # complaint date-time
+  S6.c.channel: null
+  S6.c.circle: null
+  S6.c.division: null
+  S6.c.subdivision: null   # e.g. sub_division_name
+  S6.c.section: null
+  S6.c.area: null           # rural / urban
+  S6.c.tariff: null        # e.g. category
+  S6.c.type: null
+  S6.c.subtype: null
+  S6.c.status: null
+  S6.c.completed: null      # completion time
+  S6.c.office: null
+  S6.rules.type: null
+  S6.rules.subtype: null
+  S6.rules.hours: null      # response time allowed
